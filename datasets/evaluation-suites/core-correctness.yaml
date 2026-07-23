@@ -1,0 +1,13 @@
+suite_id: core-correctness
+name: Core Correctness
+version: 1.0.0
+description: Deterministic calculator and document-search correctness checks.
+dataset_references:
+  - datasets/evaluations/calculator-core.yaml
+  - datasets/evaluations/local-document-search.yaml
+tags:
+  - correctness
+required_pass_rate: 100
+fail_on_critical_regression: true
+metadata:
+  phase: 6

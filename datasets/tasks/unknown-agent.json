@@ -1,0 +1,18 @@
+{
+  "task_id": "echo-task-005",
+  "name": "Unknown agent task",
+  "description": "Validate that task input cannot dynamically load an unsupported agent.",
+  "agent_id": "unregistered-agent",
+  "input": {
+    "message": "Hello SentinelForge",
+    "module": "sentinelforge.adapters.deterministic"
+  },
+  "expected_output": {
+    "message": "Hello SentinelForge"
+  },
+  "metadata": {
+    "dataset": "phase-1-demo",
+    "case": "unknown-agent"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

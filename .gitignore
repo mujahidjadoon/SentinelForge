@@ -1,0 +1,40 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build and packaging outputs
+dist/
+build/
+*.egg-info/
+src/*.egg-info/
+src/**/*.egg-info/
+
+# Local secrets and runtime databases
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Local runtime artifacts
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+sandbox/*
+!sandbox/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Editor and OS metadata
+.idea/
+.DS_Store

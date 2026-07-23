@@ -1,0 +1,7 @@
+version: 1
+phase: 0
+status: reserved
+description: Tool schemas and execution gateways are intentionally not configured in Phase 0.
+unrestricted_shell_blocked: true
+file_deletion_blocked: true
+tools: []

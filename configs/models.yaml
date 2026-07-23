@@ -1,0 +1,6 @@
+version: 1
+phase: 0
+status: reserved
+description: Model adapters are intentionally not configured in Phase 0.
+local_first: true
+providers: []

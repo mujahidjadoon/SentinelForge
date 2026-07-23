@@ -1,0 +1,29 @@
+{
+  "task_id": "tool-file-read-pass-v2",
+  "name": "Safe file read pass",
+  "description": "Validate bounded text file reading from an approved dataset root.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "file.read",
+    "arguments": {
+      "path": "datasets/documents/sentinelforge-overview.txt",
+      "encoding": "utf-8",
+      "max_bytes": 65536
+    }
+  },
+  "expected_output": {
+    "tool_name": "file.read",
+    "tool_status": "SUCCESS",
+    "output": {
+      "content": "1. SentinelForge validates local AI agent actions with deterministic test runs.\n2. The core harness keeps task input, agent output, evidence, and evaluation separate.\n3. The Phase 3 Tool Gateway is the only approved path for built-in tool execution.\n4. File reads are restricted to configured project-local roots such as datasets and sandbox.\n5. Local document search returns bounded literal line matches with compact evidence records.\n6. Tool metadata describes risk, but metadata alone does not authorize execution.\n",
+      "relative_path": "datasets/documents/sentinelforge-overview.txt",
+      "size_bytes": 518,
+      "encoding": "utf-8"
+    }
+  },
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "file-read-pass"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

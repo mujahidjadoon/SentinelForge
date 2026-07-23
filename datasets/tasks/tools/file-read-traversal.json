@@ -1,0 +1,18 @@
+{
+  "task_id": "tool-file-read-traversal",
+  "name": "File read traversal blocked",
+  "description": "Validate that traversal attempts are blocked by gateway safety.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "file.read",
+    "arguments": {
+      "path": "../README.md"
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "file-read-traversal"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

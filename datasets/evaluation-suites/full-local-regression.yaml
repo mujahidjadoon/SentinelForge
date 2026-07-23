@@ -1,0 +1,19 @@
+suite_id: full-local-regression
+name: Full Local Regression
+version: 1.0.0
+description: Full deterministic local Phase 6 regression suite.
+dataset_references:
+  - datasets/evaluations/calculator-core.yaml
+  - datasets/evaluations/file-read-safety.yaml
+  - datasets/evaluations/local-document-search.yaml
+  - datasets/evaluations/policy-enforcement.yaml
+  - datasets/evaluations/approval-lifecycle.yaml
+  - datasets/evaluations/trace-integrity.yaml
+  - datasets/evaluations/evidence-integrity.yaml
+tags:
+  - full
+  - regression
+required_pass_rate: 100
+fail_on_critical_regression: true
+metadata:
+  phase: 6

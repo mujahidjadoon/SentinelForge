@@ -1,0 +1,36 @@
+{
+  "task_id": "tool-document-search-pass",
+  "name": "Document search pass",
+  "description": "Validate literal line search through the controlled Tool Gateway.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "local_document.search",
+    "arguments": {
+      "path": "datasets/documents/sentinelforge-overview.txt",
+      "query": "Tool Gateway",
+      "case_sensitive": false,
+      "max_matches": 10
+    }
+  },
+  "expected_output": {
+    "tool_name": "local_document.search",
+    "tool_status": "SUCCESS",
+    "output": {
+      "query": "Tool Gateway",
+      "relative_path": "datasets/documents/sentinelforge-overview.txt",
+      "matches": [
+        {
+          "line_number": 3,
+          "text": "3. The Phase 3 Tool Gateway is the only approved path for built-in tool execution."
+        }
+      ],
+      "match_count": 1,
+      "truncated": false
+    }
+  },
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "document-search-pass"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

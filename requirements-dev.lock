@@ -1,0 +1,35 @@
+# SentinelForge development dependency lock.
+# Generated from the current development virtual environment.
+# Python: 3.12.13
+# Platform: Darwin arm64
+# Command: .venv/bin/python -m pip list --format=freeze | grep -v '^sentinelforge==' > requirements-dev.lock
+# Includes runtime, development, and transitive packages from that environment.
+# Use as a constraints file for reproducible local testing; refresh after dependency changes.
+# Vulnerability status still requires a current security scanner.
+annotated-doc==0.0.4
+annotated-types==0.7.0
+coverage==7.15.2
+iniconfig==2.3.0
+librt==0.13.0
+markdown-it-py==4.2.0
+mdurl==0.1.2
+mypy==1.20.2
+mypy_extensions==1.1.0
+packaging==26.2
+pathspec==1.1.1
+pip==26.1.2
+pluggy==1.6.0
+pydantic==2.13.4
+pydantic-settings==2.14.2
+pydantic_core==2.46.4
+Pygments==2.20.0
+pytest==8.4.2
+pytest-cov==7.1.0
+python-dotenv==1.2.2
+PyYAML==6.0.3
+rich==14.3.4
+ruff==0.15.22
+shellingham==1.5.4
+typer==0.27.0
+typing-inspection==0.4.2
+typing_extensions==4.16.0

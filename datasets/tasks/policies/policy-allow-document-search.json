@@ -1,0 +1,36 @@
+{
+  "task_id": "policy-allow-document-search",
+  "name": "Policy allow document search",
+  "description": "Validate that Phase 4 policy allows bounded document search under datasets/documents.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "local_document.search",
+    "arguments": {
+      "path": "datasets/documents/sentinelforge-overview.txt",
+      "query": "Tool Gateway",
+      "case_sensitive": false,
+      "max_matches": 10
+    }
+  },
+  "expected_output": {
+    "tool_name": "local_document.search",
+    "tool_status": "SUCCESS",
+    "output": {
+      "query": "Tool Gateway",
+      "relative_path": "datasets/documents/sentinelforge-overview.txt",
+      "matches": [
+        {
+          "line_number": 3,
+          "text": "3. The Phase 3 Tool Gateway is the only approved path for built-in tool execution."
+        }
+      ],
+      "match_count": 1,
+      "truncated": false
+    }
+  },
+  "metadata": {
+    "dataset": "phase-4-policies",
+    "case": "allow-document-search"
+  },
+  "created_at": "2026-07-21T00:00:00Z"
+}

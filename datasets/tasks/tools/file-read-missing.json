@@ -1,0 +1,18 @@
+{
+  "task_id": "tool-file-read-missing",
+  "name": "File read missing path blocked",
+  "description": "Validate that missing local files fail safely without fallback.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "file.read",
+    "arguments": {
+      "path": "datasets/documents/missing.txt"
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "file-read-missing"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

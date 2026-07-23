@@ -1,0 +1,20 @@
+{
+  "task_id": "policy-approval-required",
+  "name": "Policy approval required",
+  "description": "Validate that sandbox reads produce a pending approval requirement without executing the tool.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "file.read",
+    "arguments": {
+      "path": "sandbox/phase4-policy-args/sandbox-note.txt",
+      "encoding": "utf-8",
+      "max_bytes": 65536
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-4-policies",
+    "case": "approval-required"
+  },
+  "created_at": "2026-07-21T00:00:00Z"
+}

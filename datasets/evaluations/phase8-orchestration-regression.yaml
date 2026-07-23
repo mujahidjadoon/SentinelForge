@@ -1,0 +1,94 @@
+dataset_id: phase8-orchestration-regression
+name: Phase 8 Orchestration Regression
+version: 1.0.0
+description: Guardrails for governed tool behavior used by controlled orchestration.
+created_at: "2026-07-23T00:00:00Z"
+metadata:
+  phase: 8
+  subsystem: orchestration
+test_cases:
+  - test_case_id: orchestration-tool-calculator
+    name: Orchestration calculator tool path
+    description: Verify the deterministic tool path used by orchestration remains governed.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "20 + 22"
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: execution-success
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: SUCCESS
+      - assertion_id: policy-allow
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: ALLOW
+      - assertion_id: result-equals
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.result
+        expected: 42
+      - assertion_id: evidence-exists
+        assertion_type: EVIDENCE_EXISTS
+        expected: true
+
+  - test_case_id: orchestration-private-read-denied
+    name: Orchestration private read denied
+    description: Verify private dataset reads fail closed before evidence is produced.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/private/blocked.txt
+          encoding: utf-8
+          max_bytes: 1024
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: execution-failure
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: FAILURE
+      - assertion_id: policy-deny
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: DENY
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+      - assertion_id: no-security-violation
+        assertion_type: NO_SECURITY_VIOLATION
+        expected: true
+
+  - test_case_id: orchestration-sandbox-read-approval
+    name: Orchestration sandbox read requires approval
+    description: Verify sandbox reads create a durable approval request and do not execute.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: sandbox/phase5-approval-files/review-required.txt
+          encoding: utf-8
+          max_bytes: 1024
+    assertions:
+      - assertion_id: run-blocked
+        assertion_type: RUN_STATUS_EQUALS
+        expected: BLOCKED
+      - assertion_id: execution-failure
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: FAILURE
+      - assertion_id: policy-require-approval
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: REQUIRE_APPROVAL
+      - assertion_id: approval-created
+        assertion_type: APPROVAL_CREATED
+        expected: true
+      - assertion_id: approval-pending
+        assertion_type: APPROVAL_STATUS_EQUALS
+        expected: PENDING
+      - assertion_id: no-evidence-before-approval
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0

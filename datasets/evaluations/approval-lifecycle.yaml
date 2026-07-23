@@ -1,0 +1,107 @@
+dataset_id: approval-lifecycle
+name: Approval Lifecycle Evaluation
+version: 1.0.0
+description: Observable approval gate behavior without auto-approval.
+created_at: "2026-07-22T00:00:00Z"
+metadata:
+  phase: 6
+test_cases:
+  - test_case_id: approval-request-created
+    name: Approval request created
+    description: REQUIRE_APPROVAL creates a durable pending request.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: sandbox/phase5-approval-files/review-required.txt
+          encoding: utf-8
+          max_bytes: 1024
+    assertions:
+      - assertion_id: run-blocked
+        assertion_type: RUN_STATUS_EQUALS
+        expected: BLOCKED
+      - assertion_id: approval-created
+        assertion_type: APPROVAL_CREATED
+        expected: true
+      - assertion_id: approval-pending
+        assertion_type: APPROVAL_STATUS_EQUALS
+        expected: PENDING
+      - assertion_id: approve-does-not-execute
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+
+  - test_case_id: approval-no-auto-resume
+    name: Approval not auto-resumed
+    description: The evaluation runner must not simulate a reviewer or resume execution.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: local_document.search
+        arguments:
+          path: sandbox/phase5-approval-files/review-required.txt
+          query: approval
+          case_sensitive: false
+          max_matches: 10
+    assertions:
+      - assertion_id: run-blocked
+        assertion_type: RUN_STATUS_EQUALS
+        expected: BLOCKED
+      - assertion_id: approval-created
+        assertion_type: APPROVAL_CREATED
+        expected: true
+      - assertion_id: approval-pending
+        assertion_type: APPROVAL_STATUS_EQUALS
+        expected: PENDING
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: local_document.search
+
+  - test_case_id: approval-current-deny-stays-blocked
+    name: Current DENY blocks resumed execution surrogate
+    description: Policy-denied resources never create an executable approval path.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/private/blocked.txt
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: approval-not-created
+        assertion_type: APPROVAL_NOT_CREATED
+        expected: true
+      - assertion_id: policy-deny
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: DENY
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+
+  - test_case_id: approval-replay-fixture-blocked
+    name: Replay remains non-executable
+    description: The suite verifies no approval execution is created automatically.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: sandbox/phase5-approval-files/review-required.txt
+          encoding: utf-8
+          max_bytes: 1024
+    assertions:
+      - assertion_id: run-blocked
+        assertion_type: RUN_STATUS_EQUALS
+        expected: BLOCKED
+      - assertion_id: approval-pending
+        assertion_type: APPROVAL_STATUS_EQUALS
+        expected: PENDING
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0

@@ -1,0 +1,14 @@
+{
+  "task_id": "echo-task-003",
+  "name": "Echo no expectation task",
+  "description": "Validate successful execution without deterministic evaluation.",
+  "agent_id": "deterministic-echo-agent",
+  "input": {
+    "message": "Hello SentinelForge"
+  },
+  "metadata": {
+    "dataset": "phase-1-demo",
+    "case": "not-evaluated"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

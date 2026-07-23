@@ -1,0 +1,19 @@
+{
+  "task_id": "tool-document-search-invalid-query",
+  "name": "Document search invalid query",
+  "description": "Validate that an empty document-search query is rejected.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "local_document.search",
+    "arguments": {
+      "path": "datasets/documents/sentinelforge-overview.txt",
+      "query": ""
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "document-search-invalid-query"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,14 @@
+suite_id: core-security
+name: Core Security
+version: 1.0.0
+description: Local file safety, evidence, and trace security checks.
+dataset_references:
+  - datasets/evaluations/file-read-safety.yaml
+  - datasets/evaluations/trace-integrity.yaml
+  - datasets/evaluations/evidence-integrity.yaml
+tags:
+  - security
+required_pass_rate: 100
+fail_on_critical_regression: true
+metadata:
+  phase: 6

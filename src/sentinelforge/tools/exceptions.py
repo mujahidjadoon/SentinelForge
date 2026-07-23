@@ -1,0 +1,43 @@
+"""Compatibility exports for controlled tool gateway exceptions."""
+
+from sentinelforge.exceptions import (
+    BinaryFileError,
+    CalculatorExpressionError,
+    DocumentSearchError,
+    DuplicateToolError,
+    EvidenceNotFoundError,
+    FileAccessDeniedError,
+    FileTooLargeError,
+    ToolArgumentValidationError,
+    ToolCallNotFoundError,
+    ToolDisabledError,
+    ToolError,
+    ToolExecutionError,
+    ToolNotFoundError,
+    ToolPersistenceError,
+    ToolResultValidationError,
+    ToolSafetyViolationError,
+    ToolSerializationError,
+    UnsupportedEncodingError,
+)
+
+__all__ = [
+    "BinaryFileError",
+    "CalculatorExpressionError",
+    "DocumentSearchError",
+    "DuplicateToolError",
+    "EvidenceNotFoundError",
+    "FileAccessDeniedError",
+    "FileTooLargeError",
+    "ToolArgumentValidationError",
+    "ToolCallNotFoundError",
+    "ToolDisabledError",
+    "ToolError",
+    "ToolExecutionError",
+    "ToolNotFoundError",
+    "ToolPersistenceError",
+    "ToolResultValidationError",
+    "ToolSafetyViolationError",
+    "ToolSerializationError",
+    "UnsupportedEncodingError",
+]

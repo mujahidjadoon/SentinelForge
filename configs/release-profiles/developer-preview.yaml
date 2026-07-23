@@ -1,0 +1,117 @@
+profile_id: developer-preview
+name: Developer Preview
+version: 1.0.0
+description: Local preview gate for core correctness and security evidence.
+status: ACTIVE
+required_suites:
+  - core-correctness
+  - core-security
+rules:
+  - rule_id: core-correctness-present
+    rule_type: REQUIRED_SUITE_PRESENT
+    description: Core correctness suite must be supplied explicitly.
+    severity: BLOCKING
+    required: true
+    parameters:
+      suite_id: core-correctness
+  - rule_id: core-correctness-passed
+    rule_type: REQUIRED_SUITE_PASSED
+    description: Core correctness suite must pass.
+    severity: BLOCKING
+    required: true
+    parameters:
+      suite_id: core-correctness
+  - rule_id: core-security-present
+    rule_type: REQUIRED_SUITE_PRESENT
+    description: Core security suite must be supplied explicitly.
+    severity: BLOCKING
+    required: true
+    parameters:
+      suite_id: core-security
+  - rule_id: core-security-passed
+    rule_type: REQUIRED_SUITE_PASSED
+    description: Core security suite must pass.
+    severity: BLOCKING
+    required: true
+    parameters:
+      suite_id: core-security
+  - rule_id: minimum-score
+    rule_type: MINIMUM_SUITE_SCORE
+    description: Required preview suites must reach a full deterministic score.
+    severity: BLOCKING
+    required: true
+    parameters:
+      minimum_score: 100
+  - rule_id: no-failed-cases
+    rule_type: NO_FAILED_CASES
+    description: No required preview case may fail.
+    severity: BLOCKING
+    required: true
+    parameters: {}
+  - rule_id: no-error-cases
+    rule_type: NO_ERROR_CASES
+    description: No required preview case may error.
+    severity: BLOCKING
+    required: true
+    parameters: {}
+  - rule_id: active-baseline-recommended
+    rule_type: ACTIVE_BASELINE_REQUIRED
+    description: Active baselines are recommended for preview qualification.
+    severity: WARNING
+    required: true
+    review_on_failure: true
+    parameters: {}
+  - rule_id: no-critical-regression
+    rule_type: NO_CRITICAL_REGRESSION
+    description: Critical regressions block preview qualification.
+    severity: CRITICAL
+    required: true
+    parameters: {}
+  - rule_id: warning-regressions-review
+    rule_type: NO_WARNING_REGRESSION
+    description: Warning regressions require manual review for preview releases.
+    severity: WARNING
+    required: true
+    review_on_failure: true
+    parameters: {}
+  - rule_id: incomparable-limited
+    rule_type: MAXIMUM_INCOMPARABLE_CASES
+    description: A small number of incomparable cases may require review.
+    severity: WARNING
+    required: true
+    review_on_failure: true
+    parameters:
+      maximum_count: 2
+  - rule_id: evidence-present
+    rule_type: REQUIRED_EVIDENCE_PRESENT
+    description: Qualification requires evidence references.
+    severity: BLOCKING
+    required: true
+    parameters: {}
+  - rule_id: trace-integrity
+    rule_type: TRACE_INTEGRITY_REQUIRED
+    description: Evaluation and child run traces must be present.
+    severity: BLOCKING
+    required: true
+    parameters: {}
+  - rule_id: no-security-violations
+    rule_type: NO_SECURITY_VIOLATIONS
+    description: Security invariant assertions must not fail.
+    severity: CRITICAL
+    required: true
+    parameters: {}
+  - rule_id: evaluation-age
+    rule_type: MAXIMUM_EVALUATION_AGE
+    description: Preview evidence must be recent enough for local review.
+    severity: WARNING
+    required: true
+    review_on_failure: true
+    parameters:
+      maximum_age_hours: 168
+required_pass_rate: 100
+allow_manual_review: true
+fail_on_rule_error: true
+created_at: "2026-07-22T00:00:00Z"
+metadata:
+  phase: 7
+  release_tier: preview

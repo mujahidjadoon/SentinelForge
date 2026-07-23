@@ -1,0 +1,146 @@
+application:
+  name: SentinelForge
+  version: 0.1.0
+  environment: development
+
+paths:
+  data_dir: data
+  logs_dir: logs
+  sandbox_dir: sandbox
+  reports_dir: reports
+
+database:
+  path: data/sentinelforge.db
+  timeout_seconds: 5
+
+logging:
+  level: INFO
+  console_enabled: true
+  file_enabled: true
+  file_path: logs/sentinelforge.log
+
+tracing:
+  enabled: true
+  max_event_message_length: 500
+  max_attribute_depth: 5
+  max_attribute_items: 100
+  max_attribute_json_bytes: 16384
+  default_list_limit: 20
+  maximum_list_limit: 200
+  export_directory: reports
+
+tools:
+  enabled: true
+  maximum_argument_json_bytes: 16384
+  maximum_output_json_bytes: 65536
+  default_list_limit: 20
+  maximum_list_limit: 200
+  calculator:
+    maximum_expression_length: 256
+    maximum_ast_nodes: 100
+    maximum_ast_depth: 20
+    maximum_absolute_number: 1000000000000
+    maximum_exponent: 12
+  file_read:
+    allowed_roots:
+      - datasets
+      - sandbox
+    allowed_encodings:
+      - utf-8
+      - utf-8-sig
+    default_max_bytes: 65536
+    maximum_max_bytes: 1048576
+    blocked_names:
+      - .env
+      - sentinelforge.db
+  document_search:
+    maximum_query_length: 500
+    default_max_matches: 10
+    maximum_matches: 100
+    maximum_returned_line_length: 1000
+
+policies:
+  enabled: true
+  policy_file: configs/policies.yaml
+  fail_closed: true
+  default_list_limit: 20
+  maximum_list_limit: 200
+  maximum_rules: 1000
+  maximum_rule_metadata_json_bytes: 8192
+  maximum_context_summary_json_bytes: 16384
+  record_allow_decisions: true
+  record_deny_decisions: true
+  record_approval_required_decisions: true
+
+approvals:
+  enabled: true
+  default_ttl_minutes: 60
+  minimum_ttl_minutes: 1
+  maximum_ttl_minutes: 10080
+  default_list_limit: 20
+  maximum_list_limit: 200
+  require_reviewer_reason_for_approval: false
+  require_reviewer_reason_for_rejection: true
+  consume_on_execution_attempt: true
+  allow_cancel_approved: true
+
+evaluations:
+  enabled: true
+  datasets_root: datasets/evaluations
+  suites_root: datasets/evaluation-suites
+  reports_root: sandbox/evaluation-reports
+  default_list_limit: 20
+  maximum_list_limit: 200
+  maximum_cases_per_suite: 500
+  maximum_assertions_per_case: 100
+  default_case_timeout_ms: 30000
+  maximum_case_timeout_ms: 300000
+  default_required_pass_rate: 100
+  performance_regression_percent: 25
+  allow_failed_run_baseline: false
+
+releases:
+  enabled: true
+  profiles_root: configs/release-profiles
+  reports_root: sandbox/release-reports
+  manifests_root: sandbox/release-manifests
+  default_list_limit: 20
+  maximum_list_limit: 200
+  maximum_rules_per_profile: 200
+  maximum_evaluation_runs_per_qualification: 20
+  maximum_qualification_age_hours: 168
+  require_completed_evaluations: true
+  allow_latest_compatible_selection: false
+  allow_failed_evaluation_inputs: false
+  allow_error_evaluation_inputs: false
+
+orchestration:
+  enabled: true
+  agents_root: configs/agents
+  workflows_root: configs/workflows
+  maximum_tasks_per_workflow: 50
+  maximum_edges_per_workflow: 200
+  maximum_attempts_per_task: 3
+  maximum_total_attempts: 100
+  maximum_tool_calls_per_task: 20
+  maximum_total_tool_calls: 200
+  maximum_messages_per_task: 50
+  maximum_total_messages: 500
+  maximum_context_items: 100
+  maximum_input_characters: 100000
+  maximum_output_characters: 50000
+  maximum_duration_ms: 3600000
+  maximum_scheduler_steps: 1000
+  default_list_limit: 20
+  maximum_list_limit: 200
+  allow_parallel_execution: false
+  allow_dynamic_tasks: false
+  allow_recursive_agents: false
+
+security:
+  local_only: true
+  original_files_read_only: true
+  deletion_blocked: true
+  unrestricted_shell_blocked: true
+  restrict_writes_to_project: true
+  require_approval_for_sensitive_actions: true

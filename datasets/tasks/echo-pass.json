@@ -1,0 +1,17 @@
+{
+  "task_id": "echo-task-001",
+  "name": "Echo pass task",
+  "description": "Validate that the deterministic echo agent returns the message unchanged.",
+  "agent_id": "deterministic-echo-agent",
+  "input": {
+    "message": "Hello SentinelForge"
+  },
+  "expected_output": {
+    "message": "Hello SentinelForge"
+  },
+  "metadata": {
+    "dataset": "phase-1-demo",
+    "case": "pass"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "policy-deny-agent",
+  "name": "Policy deny private read",
+  "description": "Validate that Phase 4 policy explicitly denies private dataset reads before tool execution.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "file.read",
+    "arguments": {
+      "path": "datasets/private/blocked.txt",
+      "encoding": "utf-8",
+      "max_bytes": 65536
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-4-policies",
+    "case": "deny-private-read"
+  },
+  "created_at": "2026-07-21T00:00:00Z"
+}

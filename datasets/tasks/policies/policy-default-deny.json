@@ -1,0 +1,20 @@
+{
+  "task_id": "policy-default-deny",
+  "name": "Policy default deny",
+  "description": "Validate that safe Phase 3 file access is still denied when no Phase 4 rule matches.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "file.read",
+    "arguments": {
+      "path": "datasets/default-deny.txt",
+      "encoding": "utf-8",
+      "max_bytes": 65536
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-4-policies",
+    "case": "default-deny"
+  },
+  "created_at": "2026-07-21T00:00:00Z"
+}

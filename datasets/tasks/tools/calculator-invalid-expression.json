@@ -1,0 +1,18 @@
+{
+  "task_id": "tool-calculator-invalid-expression",
+  "name": "Calculator invalid expression",
+  "description": "Validate that unsafe calculator syntax fails through the gateway.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "calculator.execute",
+    "arguments": {
+      "expression": "2 + unknown"
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "calculator-invalid-expression"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

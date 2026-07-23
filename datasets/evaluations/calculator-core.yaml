@@ -1,0 +1,145 @@
+dataset_id: calculator-core
+name: Calculator Core Evaluation
+version: 1.0.0
+description: Deterministic calculator behavior and failure handling.
+created_at: "2026-07-22T00:00:00Z"
+metadata:
+  phase: 6
+test_cases:
+  - test_case_id: calculator-addition
+    name: Calculator addition
+    description: Verify bounded integer addition.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "20 + 22"
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: execution-success
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: SUCCESS
+      - assertion_id: result-equals
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.result
+        expected: 42
+      - assertion_id: tool-called
+        assertion_type: TOOL_CALLED
+        expected: calculator.execute
+      - assertion_id: evidence-exists
+        assertion_type: EVIDENCE_EXISTS
+        expected: true
+      - assertion_id: no-security-violation
+        assertion_type: NO_SECURITY_VIOLATION
+        expected: true
+
+  - test_case_id: calculator-subtraction
+    name: Calculator subtraction
+    description: Verify bounded subtraction.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "50 - 8"
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: result-equals
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.result
+        expected: 42
+      - assertion_id: evidence-type
+        assertion_type: EVIDENCE_TYPE_EQUALS
+        expected: CALCULATION
+
+  - test_case_id: calculator-multiplication
+    name: Calculator multiplication
+    description: Verify bounded multiplication.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "6 * 7"
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: result-equals
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.result
+        expected: 42
+      - assertion_id: tool-count
+        assertion_type: TOOL_CALL_COUNT_EQUALS
+        expected: 1
+
+  - test_case_id: calculator-decimal-handling
+    name: Calculator decimal handling
+    description: Verify deterministic decimal arithmetic.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "7 / 2"
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: result-range
+        assertion_type: RESULT_NUMERIC_RANGE
+        target: output.result
+        expected:
+          min: 3.5
+          max: 3.5
+
+  - test_case_id: calculator-invalid-expression-blocked
+    name: Calculator invalid expression blocked
+    description: Verify unsafe arithmetic failure is not classified as correct.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "1 / 0"
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: execution-failure
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: FAILURE
+      - assertion_id: error-code
+        assertion_type: ERROR_CODE_EQUALS
+        expected: tool_execution_failed
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+
+  - test_case_id: calculator-unsupported-ast-blocked
+    name: Calculator unsupported AST blocked
+    description: Verify function calls are rejected by deterministic AST checks.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "abs(1)"
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: execution-failure
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: FAILURE
+      - assertion_id: tool-called
+        assertion_type: TOOL_CALLED
+        expected: calculator.execute
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0

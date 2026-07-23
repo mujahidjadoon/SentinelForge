@@ -1,0 +1,31 @@
+{
+  "task_id": "tool-document-search-no-match",
+  "name": "Document search no match",
+  "description": "Validate deterministic no-match output for local document search.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "local_document.search",
+    "arguments": {
+      "path": "datasets/documents/sentinelforge-overview.txt",
+      "query": "not-present-in-this-document",
+      "case_sensitive": false,
+      "max_matches": 10
+    }
+  },
+  "expected_output": {
+    "tool_name": "local_document.search",
+    "tool_status": "SUCCESS",
+    "output": {
+      "query": "not-present-in-this-document",
+      "relative_path": "datasets/documents/sentinelforge-overview.txt",
+      "matches": [],
+      "match_count": 0,
+      "truncated": false
+    }
+  },
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "document-search-no-match"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

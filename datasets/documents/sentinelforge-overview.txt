@@ -1,0 +1,6 @@
+1. SentinelForge validates local AI agent actions with deterministic test runs.
+2. The core harness keeps task input, agent output, evidence, and evaluation separate.
+3. The Phase 3 Tool Gateway is the only approved path for built-in tool execution.
+4. File reads are restricted to configured project-local roots such as datasets and sandbox.
+5. Local document search returns bounded literal line matches with compact evidence records.
+6. Tool metadata describes risk, but metadata alone does not authorize execution.

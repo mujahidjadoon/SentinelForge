@@ -1,0 +1,1 @@
+This dataset fixture is safe for Phase 3 safety checks but has no Phase 4 allow rule.

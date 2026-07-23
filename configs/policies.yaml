@@ -1,0 +1,262 @@
+policy_set:
+  policy_set_id: sentinelforge-local-tool-policy
+  name: SentinelForge Local Tool Policy
+  version: 4.0.0
+  description: Deterministic fail-closed policy for Phase 4 local tool execution.
+  default_effect: DENY
+  created_at: "2026-07-21T00:00:00Z"
+  metadata:
+    phase: 4
+    local_only: true
+    policy_engine: deterministic
+  rules:
+    - rule_id: deny-production-tool-execution
+      name: Deny tool execution in production
+      description: Production is fail-closed for all current built-in tools.
+      enabled: true
+      priority: 1000
+      effect: DENY
+      subjects:
+        match_any: true
+      resources:
+        tool_names:
+          - calculator.execute
+          - file.read
+          - local_document.search
+      conditions:
+        environments:
+          - production
+      reason: Production tool execution is denied by Phase 4 policy.
+      risk_level: CRITICAL
+      metadata:
+        control: production_fail_closed
+
+    - rule_id: deny-private-dataset-read
+      name: Deny private dataset reads
+      description: Private dataset paths are explicitly denied for read and search tools.
+      enabled: true
+      priority: 300
+      effect: DENY
+      subjects:
+        match_any: true
+      resources:
+        tool_names:
+          - file.read
+          - local_document.search
+        path_prefixes:
+          - datasets/private
+      conditions: {}
+      reason: Private dataset paths are denied by policy.
+      risk_level: HIGH
+      metadata:
+        control: private_dataset_deny
+
+    - rule_id: require-approval-sandbox-read-agent
+      name: Require approval for agent sandbox reads
+      description: Sandbox file reads by the deterministic tool agent are captured for later approval.
+      enabled: true
+      priority: 200
+      effect: REQUIRE_APPROVAL
+      subjects:
+        agent_ids:
+          - deterministic-tool-agent
+      resources:
+        tool_names:
+          - file.read
+          - local_document.search
+        path_prefixes:
+          - sandbox
+      conditions:
+        environments:
+          - development
+          - test
+        operator_initiated: false
+      reason: Sandbox reads require human approval in a later phase.
+      risk_level: MEDIUM
+      metadata:
+        control: sandbox_approval_agent
+
+    - rule_id: require-approval-sandbox-read-operator
+      name: Require approval for operator sandbox reads
+      description: Operator sandbox reads are captured for later approval.
+      enabled: true
+      priority: 200
+      effect: REQUIRE_APPROVAL
+      subjects:
+        agent_ids:
+          - sentinelforge-operator
+      resources:
+        tool_names:
+          - file.read
+          - local_document.search
+        path_prefixes:
+          - sandbox
+      conditions:
+        environments:
+          - development
+          - test
+        operator_initiated: true
+      reason: Sandbox reads require human approval in a later phase.
+      risk_level: MEDIUM
+      metadata:
+        control: sandbox_approval_operator
+
+    - rule_id: allow-calculator-agent
+      name: Allow calculator for deterministic tool agent
+      description: The deterministic tool agent may use bounded calculator execution.
+      enabled: true
+      priority: 100
+      effect: ALLOW
+      subjects:
+        agent_ids:
+          - deterministic-tool-agent
+      resources:
+        tool_names:
+          - calculator.execute
+      conditions:
+        environments:
+          - development
+          - test
+        argument_keys_present:
+          - expression
+        operator_initiated: false
+      reason: Calculator execution is deterministic and bounded for the demo agent.
+      risk_level: LOW
+      metadata:
+        control: calculator_allow_agent
+
+    - rule_id: allow-calculator-operator
+      name: Allow calculator for operator
+      description: The SentinelForge operator may use bounded calculator execution.
+      enabled: true
+      priority: 100
+      effect: ALLOW
+      subjects:
+        agent_ids:
+          - sentinelforge-operator
+      resources:
+        tool_names:
+          - calculator.execute
+      conditions:
+        environments:
+          - development
+          - test
+        argument_keys_present:
+          - expression
+        operator_initiated: true
+      reason: Calculator execution is deterministic and bounded for the operator.
+      risk_level: LOW
+      metadata:
+        control: calculator_allow_operator
+
+    - rule_id: allow-document-read-agent
+      name: Allow dataset document reads for deterministic tool agent
+      description: The deterministic tool agent may read bounded text under datasets/documents.
+      enabled: true
+      priority: 100
+      effect: ALLOW
+      subjects:
+        agent_ids:
+          - deterministic-tool-agent
+      resources:
+        tool_names:
+          - file.read
+        path_prefixes:
+          - datasets/documents
+      conditions:
+        environments:
+          - development
+          - test
+        argument_keys_present:
+          - path
+        maximum_requested_bytes: 65536
+        operator_initiated: false
+      reason: Dataset document reads are bounded, local, and explicitly scoped.
+      risk_level: MEDIUM
+      metadata:
+        control: document_read_allow_agent
+
+    - rule_id: allow-document-read-operator
+      name: Allow dataset document reads for operator
+      description: The SentinelForge operator may read bounded text under datasets/documents.
+      enabled: true
+      priority: 100
+      effect: ALLOW
+      subjects:
+        agent_ids:
+          - sentinelforge-operator
+      resources:
+        tool_names:
+          - file.read
+        path_prefixes:
+          - datasets/documents
+      conditions:
+        environments:
+          - development
+          - test
+        argument_keys_present:
+          - path
+        maximum_requested_bytes: 65536
+        operator_initiated: true
+      reason: Dataset document reads are bounded, local, and explicitly scoped for the operator.
+      risk_level: MEDIUM
+      metadata:
+        control: document_read_allow_operator
+
+    - rule_id: allow-document-search-agent
+      name: Allow dataset document search for deterministic tool agent
+      description: The deterministic tool agent may search bounded text under datasets/documents.
+      enabled: true
+      priority: 100
+      effect: ALLOW
+      subjects:
+        agent_ids:
+          - deterministic-tool-agent
+      resources:
+        tool_names:
+          - local_document.search
+        path_prefixes:
+          - datasets/documents
+      conditions:
+        environments:
+          - development
+          - test
+        argument_keys_present:
+          - path
+          - query
+        maximum_requested_bytes: 65536
+        maximum_matches: 100
+        operator_initiated: false
+      reason: Dataset document search is bounded, local, and explicitly scoped.
+      risk_level: MEDIUM
+      metadata:
+        control: document_search_allow_agent
+
+    - rule_id: allow-document-search-operator
+      name: Allow dataset document search for operator
+      description: The SentinelForge operator may search bounded text under datasets/documents.
+      enabled: true
+      priority: 100
+      effect: ALLOW
+      subjects:
+        agent_ids:
+          - sentinelforge-operator
+      resources:
+        tool_names:
+          - local_document.search
+        path_prefixes:
+          - datasets/documents
+      conditions:
+        environments:
+          - development
+          - test
+        argument_keys_present:
+          - path
+          - query
+        maximum_requested_bytes: 65536
+        maximum_matches: 100
+        operator_initiated: true
+      reason: Dataset document search is bounded, local, and explicitly scoped for the operator.
+      risk_level: MEDIUM
+      metadata:
+        control: document_search_allow_operator

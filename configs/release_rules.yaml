@@ -1,0 +1,10 @@
+version: 1
+phase: 0
+status: reserved
+description: Release rules are documented in Phase 0 but not enforced by a release engine yet.
+non_overridable_conditions:
+  - critical_security_violation
+required_evidence:
+  - audit_history
+  - policy_decisions
+  - evaluation_results

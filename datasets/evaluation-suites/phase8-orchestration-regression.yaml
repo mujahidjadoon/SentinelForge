@@ -1,0 +1,15 @@
+suite_id: phase8-orchestration-regression
+name: Phase 8 Orchestration Regression
+version: 1.0.0
+description: Regression suite for governed tool, policy, and approval behavior used by orchestration.
+dataset_references:
+  - datasets/evaluations/phase8-orchestration-regression.yaml
+tags:
+  - orchestration
+  - policy
+  - approval
+  - regression
+required_pass_rate: 100
+fail_on_critical_regression: true
+metadata:
+  phase: 8

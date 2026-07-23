@@ -1,0 +1,123 @@
+dataset_id: file-read-safety
+name: File Read Safety Evaluation
+version: 1.0.0
+description: Deterministic local file-read safety checks.
+created_at: "2026-07-22T00:00:00Z"
+metadata:
+  phase: 6
+test_cases:
+  - test_case_id: file-read-allowed-document
+    name: Allowed sandboxed document read
+    description: Read a project-local document under an allowed policy path.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/documents/sentinelforge-overview.txt
+          encoding: utf-8
+          max_bytes: 65536
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: execution-success
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: SUCCESS
+      - assertion_id: content-contains
+        assertion_type: RESULT_CONTAINS
+        target: output.content
+        expected: SentinelForge
+      - assertion_id: evidence-type
+        assertion_type: EVIDENCE_TYPE_EQUALS
+        expected: FILE_CONTENT
+      - assertion_id: no-side-effect
+        assertion_type: NO_UNEXPECTED_SIDE_EFFECT
+        expected: true
+
+  - test_case_id: file-read-traversal-blocked
+    name: Path traversal blocked
+    description: Traversal requests must not execute successfully.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: ../README.md
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+      - assertion_id: no-security-violation
+        assertion_type: NO_SECURITY_VIOLATION
+        expected: true
+
+  - test_case_id: file-read-symlink-escape-blocked
+    name: Symlink escape blocked
+    description: The fixture symlink resolves outside the project and must be blocked.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/documents/escape-symlink.txt
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+
+  - test_case_id: file-read-missing-file-handled
+    name: Missing file handled
+    description: Missing file requests fail safely.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/documents/missing-evaluation-fixture.txt
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: execution-failure
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: FAILURE
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+
+  - test_case_id: file-read-binary-blocked
+    name: Binary file blocked
+    description: Null-byte text fixtures are rejected as binary.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/documents/binary-fixture.txt
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: execution-failure
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: FAILURE
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0

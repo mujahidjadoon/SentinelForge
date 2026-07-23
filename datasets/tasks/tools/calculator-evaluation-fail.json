@@ -1,0 +1,24 @@
+{
+  "task_id": "tool-calculator-evaluation-fail",
+  "name": "Calculator evaluation mismatch",
+  "description": "Validate that tool success and deterministic evaluation mismatch remain distinct.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "calculator.execute",
+    "arguments": {
+      "expression": "10 / 2"
+    }
+  },
+  "expected_output": {
+    "tool_name": "calculator.execute",
+    "tool_status": "SUCCESS",
+    "output": {
+      "result": 6
+    }
+  },
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "calculator-evaluation-fail"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

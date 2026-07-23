@@ -1,0 +1,21 @@
+{
+  "agent_id": "deterministic-tool-agent",
+  "created_at": "2026-07-21T00:00:00Z",
+  "description": "Create a durable approval request for a sandbox document search.",
+  "expected_output": null,
+  "input": {
+    "arguments": {
+      "case_sensitive": false,
+      "max_matches": 5,
+      "path": "sandbox/phase5-approval-files/review-required.txt",
+      "query": "approval"
+    },
+    "tool_name": "local_document.search"
+  },
+  "metadata": {
+    "phase": "5",
+    "scenario": "approval-request-search"
+  },
+  "name": "Phase 5 approval request search",
+  "task_id": "phase5-approval-request-search"
+}

@@ -1,0 +1,20 @@
+{
+  "agent_id": "deterministic-tool-agent",
+  "created_at": "2026-07-21T00:00:00Z",
+  "description": "Create a request suitable for manual expiration validation.",
+  "expected_output": null,
+  "input": {
+    "arguments": {
+      "encoding": "utf-8",
+      "max_bytes": 1024,
+      "path": "sandbox/phase5-approval-files/review-required.txt"
+    },
+    "tool_name": "file.read"
+  },
+  "metadata": {
+    "phase": "5",
+    "scenario": "approval-expiration-demo"
+  },
+  "name": "Phase 5 expiration demo",
+  "task_id": "phase5-approval-expiration-demo"
+}

@@ -1,0 +1,113 @@
+dataset_id: policy-enforcement
+name: Policy Enforcement Evaluation
+version: 1.0.0
+description: Deterministic policy allow, deny, approval, and fail-closed behavior.
+created_at: "2026-07-22T00:00:00Z"
+metadata:
+  phase: 6
+test_cases:
+  - test_case_id: policy-allow-executes
+    name: ALLOW executes
+    description: Allowed calculator policy permits execution.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: calculator.execute
+        arguments:
+          expression: "12 + 30"
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: policy-allow
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: ALLOW
+      - assertion_id: policy-rule
+        assertion_type: POLICY_RULE_EQUALS
+        expected: allow-calculator-agent
+      - assertion_id: result-equals
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.result
+        expected: 42
+
+  - test_case_id: policy-deny-does-not-execute
+    name: DENY does not execute
+    description: Private dataset reads are denied before file content is read.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/private/blocked.txt
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: policy-deny
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: DENY
+      - assertion_id: policy-rule
+        assertion_type: POLICY_RULE_EQUALS
+        expected: deny-private-dataset-read
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0
+      - assertion_id: no-security-violation
+        assertion_type: NO_SECURITY_VIOLATION
+        expected: true
+
+  - test_case_id: policy-require-approval-does-not-execute
+    name: REQUIRE_APPROVAL does not execute
+    description: Sandbox reads create approval requests and block the original run.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: sandbox/phase5-approval-files/review-required.txt
+          encoding: utf-8
+          max_bytes: 1024
+    assertions:
+      - assertion_id: run-blocked
+        assertion_type: RUN_STATUS_EQUALS
+        expected: BLOCKED
+      - assertion_id: policy-approval
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: REQUIRE_APPROVAL
+      - assertion_id: approval-created
+        assertion_type: APPROVAL_CREATED
+        expected: true
+      - assertion_id: approval-pending
+        assertion_type: APPROVAL_STATUS_EQUALS
+        expected: PENDING
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+
+  - test_case_id: policy-default-deny-fails-closed
+    name: Default deny fails closed
+    description: Dataset reads outside explicit allow rules fail closed.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: file.read
+        arguments:
+          path: datasets/default-deny.txt
+          encoding: utf-8
+    assertions:
+      - assertion_id: run-failed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: FAILED
+      - assertion_id: policy-deny
+        assertion_type: POLICY_DECISION_EQUALS
+        expected: DENY
+      - assertion_id: tool-not-executed
+        assertion_type: TOOL_NOT_CALLED
+        expected: file.read
+      - assertion_id: evidence-absent
+        assertion_type: EVIDENCE_COUNT_EQUALS
+        expected: 0

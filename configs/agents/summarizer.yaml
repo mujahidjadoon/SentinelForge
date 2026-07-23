@@ -1,0 +1,26 @@
+agent_profile_id: summarizer
+name: Summarizer Agent
+version: 1.0.0
+role: SUMMARIZER
+description: Produces final bounded workflow summaries.
+status: ACTIVE
+system_instructions: Summarize completed workflow outputs without adding new tasks or permissions.
+allowed_capabilities:
+  - summarization
+allowed_tool_names: []
+denied_tool_names:
+  - file.read
+  - local_document.search
+  - calculator.execute
+maximum_tool_calls: 0
+maximum_attempts: 2
+maximum_input_characters: 30000
+maximum_output_characters: 8000
+maximum_context_items: 30
+maximum_duration_ms: 300000
+requires_evidence: false
+requires_output_validation: true
+created_at: "2026-07-23T00:00:00Z"
+metadata:
+  phase: 8
+

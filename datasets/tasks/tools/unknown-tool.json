@@ -1,0 +1,18 @@
+{
+  "task_id": "tool-unknown-tool",
+  "name": "Unknown tool failure",
+  "description": "Validate that unregistered tool requests fail through the gateway.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "system.shell",
+    "arguments": {
+      "command": "echo unsafe"
+    }
+  },
+  "expected_output": null,
+  "metadata": {
+    "dataset": "phase-3-tools",
+    "case": "unknown-tool"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

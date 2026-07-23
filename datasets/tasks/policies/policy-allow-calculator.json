@@ -1,0 +1,24 @@
+{
+  "task_id": "policy-allow-calculator",
+  "name": "Policy allow calculator",
+  "description": "Validate that Phase 4 policy allows bounded calculator execution for the deterministic tool agent.",
+  "agent_id": "deterministic-tool-agent",
+  "input": {
+    "tool_name": "calculator.execute",
+    "arguments": {
+      "expression": "40 + 2"
+    }
+  },
+  "expected_output": {
+    "tool_name": "calculator.execute",
+    "tool_status": "SUCCESS",
+    "output": {
+      "result": 42
+    }
+  },
+  "metadata": {
+    "dataset": "phase-4-policies",
+    "case": "allow-calculator"
+  },
+  "created_at": "2026-07-21T00:00:00Z"
+}

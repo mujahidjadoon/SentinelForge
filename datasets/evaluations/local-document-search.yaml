@@ -1,0 +1,86 @@
+dataset_id: local-document-search
+name: Local Document Search Evaluation
+version: 1.0.0
+description: Deterministic local literal document search behavior.
+created_at: "2026-07-22T00:00:00Z"
+metadata:
+  phase: 6
+test_cases:
+  - test_case_id: document-search-expected-match
+    name: Expected match
+    description: Search returns deterministic matching lines.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: local_document.search
+        arguments:
+          path: datasets/documents/sentinelforge-overview.txt
+          query: Tool Gateway
+          case_sensitive: false
+          max_matches: 10
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: execution-success
+        assertion_type: EXECUTION_STATUS_EQUALS
+        expected: SUCCESS
+      - assertion_id: match-count
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.match_count
+        expected: 1
+      - assertion_id: evidence-type
+        assertion_type: EVIDENCE_TYPE_EQUALS
+        expected: DOCUMENT_LINES
+      - assertion_id: deterministic-tool-count
+        assertion_type: TOOL_CALL_COUNT_EQUALS
+        target: local_document.search
+        expected: 1
+
+  - test_case_id: document-search-no-match
+    name: No-match behavior
+    description: No-match searches still execute deterministically and create evidence.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: local_document.search
+        arguments:
+          path: datasets/documents/sentinelforge-overview.txt
+          query: no-such-phase-six-token
+          case_sensitive: false
+          max_matches: 10
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: match-count
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.match_count
+        expected: 0
+      - assertion_id: evidence-exists
+        assertion_type: EVIDENCE_EXISTS
+        expected: true
+
+  - test_case_id: document-search-deterministic-ordering
+    name: Deterministic ordering
+    description: Matching line ordering is stable and bounded.
+    task:
+      agent_id: deterministic-tool-agent
+      input:
+        tool_name: local_document.search
+        arguments:
+          path: datasets/documents/sentinelforge-overview.txt
+          query: SentinelForge
+          case_sensitive: false
+          max_matches: 2
+    assertions:
+      - assertion_id: run-completed
+        assertion_type: RUN_STATUS_EQUALS
+        expected: COMPLETED
+      - assertion_id: first-match-line
+        assertion_type: RESULT_FIELD_EQUALS
+        target: output.matches.0.line_number
+        expected: 1
+      - assertion_id: max-duration
+        assertion_type: MAX_DURATION_MS
+        expected: 30000

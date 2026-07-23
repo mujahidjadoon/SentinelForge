@@ -1,0 +1,53 @@
+"""Phase 8 orchestration exception aliases."""
+
+from __future__ import annotations
+
+from sentinelforge.exceptions import (
+    AgentOutputValidationError,
+    AgentProfileError,
+    AgentProfileInvalidError,
+    AgentProfileNotFoundError,
+    AgentProfilePersistenceError,
+    AgentTaskFailedError,
+    OrchestrationBlockedError,
+    OrchestrationBudgetExceededError,
+    OrchestrationCanceledError,
+    OrchestrationConfigurationError,
+    OrchestrationError,
+    OrchestrationFailedError,
+    OrchestrationIllegalStateTransitionError,
+    OrchestrationIntegrityError,
+    OrchestrationPersistenceError,
+    OrchestrationRunNotFoundError,
+    OrchestrationValidationError,
+    WorkflowAnalysisError,
+    WorkflowError,
+    WorkflowInvalidError,
+    WorkflowNotFoundError,
+    WorkflowPersistenceError,
+)
+
+__all__ = [
+    "AgentOutputValidationError",
+    "AgentProfileError",
+    "AgentProfileInvalidError",
+    "AgentProfileNotFoundError",
+    "AgentProfilePersistenceError",
+    "AgentTaskFailedError",
+    "OrchestrationBlockedError",
+    "OrchestrationBudgetExceededError",
+    "OrchestrationCanceledError",
+    "OrchestrationConfigurationError",
+    "OrchestrationError",
+    "OrchestrationFailedError",
+    "OrchestrationIllegalStateTransitionError",
+    "OrchestrationIntegrityError",
+    "OrchestrationPersistenceError",
+    "OrchestrationRunNotFoundError",
+    "OrchestrationValidationError",
+    "WorkflowAnalysisError",
+    "WorkflowError",
+    "WorkflowInvalidError",
+    "WorkflowNotFoundError",
+    "WorkflowPersistenceError",
+]

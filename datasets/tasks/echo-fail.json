@@ -1,0 +1,17 @@
+{
+  "task_id": "echo-task-002",
+  "name": "Echo mismatch task",
+  "description": "Validate that evaluation fails when expected output differs.",
+  "agent_id": "deterministic-echo-agent",
+  "input": {
+    "message": "Hello SentinelForge"
+  },
+  "expected_output": {
+    "message": "Different expected output"
+  },
+  "metadata": {
+    "dataset": "phase-1-demo",
+    "case": "evaluation-fail"
+  },
+  "created_at": "2026-01-01T00:00:00Z"
+}

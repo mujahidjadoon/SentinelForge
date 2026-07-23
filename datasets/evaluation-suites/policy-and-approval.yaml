@@ -1,0 +1,14 @@
+suite_id: policy-and-approval
+name: Policy And Approval
+version: 1.0.0
+description: Deterministic policy enforcement and approval-gate lifecycle checks.
+dataset_references:
+  - datasets/evaluations/policy-enforcement.yaml
+  - datasets/evaluations/approval-lifecycle.yaml
+tags:
+  - policy
+  - approval
+required_pass_rate: 100
+fail_on_critical_regression: true
+metadata:
+  phase: 6
